@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.github.noamm9.packdisabler.mixin",
+  "package": "com.github.cookedchickenskyblock.noserverresourcespack.mixin",
   "compatibilityLevel": "JAVA_21",
   "injectors": {
     "defaultRequire": 1

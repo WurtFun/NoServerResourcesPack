@@ -5,9 +5,11 @@
   "name": "${name}",
   "description": "${description}",
   "authors": [
+    "LK1337","LK1338","LK1339"
+  ],
+  "contributors": [
     "Noamm"
   ],
-  "contributors": [],
   "contact": {
     "homepage": "${modrinth}",
     "sources": "${source}",

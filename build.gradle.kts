@@ -25,16 +25,8 @@ class ModData {
     val source = property("mod.source")
     val issues = property("mod.issues")
     val license = property("mod.license").toString()
-    val modrinth = property("mod.modrinth")
-    val discord = property("mod.discord")
 }
 
-class Dependencies {
-    val fabricLoaderVersion = property("deps.fabric_loader_version")
-    val fabricKotlinVersion = property("deps.fabric_kotlin_version")
-    val fabricApiVersion = property("deps.fabric_api_version")
-    val devauthVersion = property("deps.devauth_version")
-}
 
 class McData {
     val version = property("mod.mc_version")
@@ -83,7 +75,6 @@ fletchingTable {
 }
 
 repositories {
-    maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1") // DevAuth
     maven("https://api.modrinth.com/maven") // Modrinth
 }
 
@@ -117,8 +108,6 @@ tasks.processResources {
         put("source", mod.source)
         put("issues", mod.issues)
         put("license", mod.license)
-        put("modrinth", mod.modrinth)
-        put("discord", mod.discord)
         put("fabric_loader_version", deps.fabricLoaderVersion)
     }
 

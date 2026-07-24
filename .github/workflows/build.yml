@@ -44,7 +44,7 @@ jobs:
       - name: Upload 1.21.11 JAR
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: PackDisabler-1.21.11
+          name: noserverresourcespack-1.21.11
           path: versions/1.21.11/build/libs/*.jar
           if-no-files-found: error
           archive: false
@@ -52,7 +52,7 @@ jobs:
       - name: Upload 26.1.2 JAR
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: PackDisabler-26.1.2
+          name: noserverresourcespack-26.1.2
           path: versions/26.1.2/build/libs/*.jar
           if-no-files-found: error
           archive: false
@@ -60,7 +60,7 @@ jobs:
       - name: Upload 26.2 JAR
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: PackDisabler-26.2
+          name: noserverresourcespack-26.2
           path: versions/26.2/build/libs/*.jar
           if-no-files-found: error
           archive: false

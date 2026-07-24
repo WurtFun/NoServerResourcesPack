@@ -1,6 +1,6 @@
-package com.github.noamm9.packdisabler.mixin
+package com.github.cookedchickenskyblock.noserverresourcespack.mixin
 
-import com.github.noamm9.packdisabler.config.Config
+import com.github.cookedchickenskyblock.noserverresourcespack.config.Config
 import net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl
 import net.minecraft.network.Connection
 import net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket
@@ -26,8 +26,7 @@ abstract class MixinClientCommonPacketListenerImpl {
         cancellable = true
     )
     private fun onResourcePack(packet: ClientboundResourcePackPushPacket, ci: CallbackInfo) {
-        if (! packet.url.contains("hypixel.net") || ! packet.url.contains("SkyBlock")) return
-        if (Config.packUrl != packet.url) Config.packUrl = packet.url
+        if (!Config.enabled) return
         connection.send(ServerboundResourcePackPacket(packet.id, ServerboundResourcePackPacket.Action.ACCEPTED))
         connection.send(ServerboundResourcePackPacket(packet.id, ServerboundResourcePackPacket.Action.SUCCESSFULLY_LOADED))
         ci.cancel()
