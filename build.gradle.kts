@@ -13,8 +13,13 @@ val obfuscated = property("mod.mc_version").toString().let { ! it.startsWith("26
 plugins.apply(if (obfuscated) "net.fabricmc.fabric-loom-remap" else "net.fabricmc.fabric-loom")
 
 val loom = the<LoomGradleExtensionAPI>()
-val modImplementation = if (obfuscated) configurations.named("modImplementation") else configurations.implementation
-val modRuntimeOnly = if (obfuscated) configurations.named("modRuntimeOnly") else configurations.runtimeOnly
+
+val modImplementation =
+    if (obfuscated)
+        configurations.named("modImplementation")
+    else
+        configurations.implementation
+
 
 class ModData {
     val id = property("mod.id").toString()
@@ -28,14 +33,22 @@ class ModData {
 }
 
 
+class DependencyData {
+    val fabricLoaderVersion = property("deps.fabric_loader_version")
+    val fabricKotlinVersion = property("deps.fabric_kotlin_version")
+    val fabricApiVersion = property("deps.fabric_api_version")
+}
+
+
 class McData {
     val version = property("mod.mc_version")
     val dep = property("mod.mc_dep").toString()
 }
 
+
 val mc = McData()
 val mod = ModData()
-val deps = Dependencies()
+val deps = DependencyData()
 
 version = "${mod.version}+${mc.version}"
 group = mod.group
@@ -82,7 +95,6 @@ dependencies {
     "minecraft"("com.mojang:minecraft:${mc.version}")
     if (obfuscated) "mappings"(loom.officialMojangMappings())
 
-    modRuntimeOnly("me.djtheredstoner:DevAuth-fabric:${deps.devauthVersion}")
     modImplementation("net.fabricmc:fabric-loader:${deps.fabricLoaderVersion}")
     modImplementation("net.fabricmc:fabric-language-kotlin:${deps.fabricKotlinVersion}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${deps.fabricApiVersion}+${mc.version}") {
