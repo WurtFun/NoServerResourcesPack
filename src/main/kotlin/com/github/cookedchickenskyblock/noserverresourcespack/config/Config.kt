@@ -15,9 +15,15 @@ object Config {
     private val configFile =
         configDir.resolve("noserverresourcespack.properties")
 
-    private val config = Properties().apply {
+
+    private val config = Properties()
+
+
+    init {
         if (configFile.exists()) {
-            configFile.reader().use(::load)
+            configFile.reader().use {
+                config.load(it)
+            }
         } else {
             configFile.parentFile.mkdirs()
             configFile.createNewFile()
@@ -27,22 +33,16 @@ object Config {
 
 
     var enabled: Boolean
-        get() = get("enabled")?.toBoolean() ?: true
-        set(value) = set("enabled", value.toString())
-
-
-    private fun get(key: String): String? =
-        config.getProperty(key)
-
-
-    private fun set(key: String, value: String) {
-        config.setProperty(key, value)
-        save()
-    }
+        get() = config.getProperty("enabled")?.toBoolean() ?: true
+        set(value) {
+            config.setProperty("enabled", value.toString())
+            save()
+        }
 
 
     private fun save() {
         configFile.parentFile.mkdirs()
+
         configFile.outputStream().use {
             config.store(it, "NoServerResourcePack config")
         }
