@@ -35,4 +35,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PackDisabler"
+rootProject.name = "NoServerResourcesPack"
