@@ -1,6 +1,5 @@
 package com.github.cookedchickenskyblock.noserverresourcespack
 
-import com.github.cookedchickenskyblock.noserverresourcespack.Utils.chat
 import com.google.common.collect.ImmutableMultimap
 import com.mojang.authlib.GameProfile
 import com.mojang.authlib.properties.Property
