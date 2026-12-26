@@ -8,7 +8,7 @@ When enabled, the mod intercepts a server resource-pack push, skips Minecraft's 
 
 - JDK 25
 - Gradle Wrapper (Gradle 9.6.0)
-- Fabric Loom 1.17
+- Fabric Loom 1.17.21
 
 Build with:
 

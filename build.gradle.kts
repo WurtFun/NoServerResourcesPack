@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17"
+    id("net.fabricmc.fabric-loom") version "1.17.21"
     id("org.jetbrains.kotlin.jvm") version "2.5.0"
 }
 
