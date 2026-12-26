@@ -1,4 +1,4 @@
-name: Build
+name: Build Minecraft 26.3
 
 on:
   pull_request:
@@ -14,9 +14,9 @@ concurrency:
 
 jobs:
   build:
-    name: Build versions
+    name: Build 26.3
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Check out repository
@@ -38,37 +38,13 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Build all versions
-        run: ./gradlew build --build-cache --no-daemon
+      - name: Build Minecraft 26.3
+        run: ./gradlew clean build --no-daemon
 
-#      - name: Upload 1.21.11 JAR
-#        uses: actions/upload-artifact@v7.0.1
-#        with:
-#          name: noserverresourcespack-1.21.11
-#          path: versions/1.21.11/build/libs/*.jar
-#          if-no-files-found: error
-#          archive: false
-
-      - name: Upload 26.1.2 JAR
-        uses: actions/upload-artifact@v7.0.1
-        with:
-          name: noserverresourcespack-26.1.2
-          path: versions/26.1.2/build/libs/*.jar
-          if-no-files-found: error
-          archive: false
-
-      - name: Upload 26.2 JAR
-        uses: actions/upload-artifact@v7.0.1
-        with:
-          name: noserverresourcespack-26.2
-          path: versions/26.2/build/libs/*.jar
-          if-no-files-found: error
-          archive: false
-
-      - name: Upload 26.3 JAR
+      - name: Upload Minecraft 26.3 JAR
         uses: actions/upload-artifact@v7.0.1
         with:
           name: noserverresourcespack-26.3
-          path: versions/26.3/build/libs/*.jar
+          path: build/libs/*.jar
           if-no-files-found: error
           archive: false

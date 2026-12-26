@@ -1,0 +1,6 @@
+{
+  "noserverresourcespack.config.title": "NoServerResourcesPack Settings",
+  "noserverresourcespack.config.enabled": "Resource-pack status spoofing: %s",
+  "noserverresourcespack.state.enabled": "ON",
+  "noserverresourcespack.state.disabled": "OFF"
+}

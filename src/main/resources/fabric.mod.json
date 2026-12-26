@@ -1,27 +1,47 @@
 {
   "schemaVersion": 1,
-  "id": "${id}",
+  "id": "noserverresourcespack",
   "version": "${version}",
-  "name": "${name}",
-  "description": "${description}",
+  "name": "NoServerResourcesPack",
+  "description": "Skip server resource-pack downloads while reporting accepted and successfully loaded status.",
   "authors": [
-    "LK1337","LK1338","LK1339"
+    "LK1337",
+    "LK1338",
+    "LK1339"
   ],
   "contributors": [
     "Noamm"
   ],
   "contact": {
-    "sources": "${source}",
-    "issues": "${issues}"
+    "sources": "https://github.com/WurtFun/NoServerResourcesPack",
+    "issues": "https://github.com/WurtFun/NoServerResourcesPack/issues"
   },
-  "license": "${license}",
+  "license": "CC0-1.0",
   "icon": "icon.png",
   "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.github.cookedchickenskyblock.noserverresourcespack.NoServerResourcesPack"
+    ],
+    "modmenu": [
+      "com.github.cookedchickenskyblock.noserverresourcespack.client.NoServerResourcesPackModMenu"
+    ]
+  },
+  "mixins": [
+    "noserverresourcespack.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=${fabric_loader_version}",
-    "minecraft": "${mcdep}",
-    "java": ">=21",
-    "fabric-api": "*",
-    "fabric-language-kotlin": "*"
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-language-kotlin": ">=1.14.4+kotlin.2.5.0"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "update_checker": false
+    }
   }
 }

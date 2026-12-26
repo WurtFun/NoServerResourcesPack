@@ -1,7 +1,11 @@
 {
   "required": true,
+  "minVersion": "0.8.7",
   "package": "com.github.cookedchickenskyblock.noserverresourcespack.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MixinClientCommonPacketListenerImpl"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

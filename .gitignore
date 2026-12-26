@@ -1,41 +1,29 @@
-# gradle
-
+# Gradle / Loom
 .gradle/
 build/
+**/build/
 out/
 classes/
+.kotlin/
 
-# eclipse
-
-*.launch
-
-# idea
-
+# IDEs
 .idea/
 *.iml
 *.ipr
 *.iws
-
-# vscode
-
 .settings/
 .vscode/
-bin/
-.classpath
-.project
+*.launch
 
-# macos
-
-*.DS_Store
-
-# fabric
-
+# Fabric / Minecraft
 run/
 
-# java
-
+# Java crash / profiling output
 hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
-.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db
