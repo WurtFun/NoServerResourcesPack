@@ -47,4 +47,3 @@ jobs:
           name: noserverresourcespack-26.3
           path: build/libs/*.jar
           if-no-files-found: error
-          archive: false
