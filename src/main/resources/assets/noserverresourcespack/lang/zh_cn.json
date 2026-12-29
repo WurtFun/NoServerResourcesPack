@@ -1,6 +1,6 @@
 {
-  "noserverresourcespack.config.title": "NoServerResourcesPack 设置",
-  "noserverresourcespack.config.enabled": "服务器资源包状态伪装：%s",
-  "noserverresourcespack.state.enabled": "已启用（跳过下载并报告加载成功）",
-  "noserverresourcespack.state.disabled": "已关闭（使用原版资源包处理）"
+  "noserverresourcespack.config.title": "NoServerResourcesPack Config",
+  "noserverresourcespack.config.enabled": "伪装接受数据包：%s",
+  "noserverresourcespack.state.enabled": "已启用",
+  "noserverresourcespack.state.disabled": "已禁用"
 }

@@ -5,12 +5,12 @@
   "name": "NoServerResourcesPack",
   "description": "Skip server resource-pack downloads while reporting accepted and successfully loaded status.",
   "authors": [
-    "LK1337",
-    "LK1338",
-    "LK1339"
+    "LK1337"
   ],
   "contributors": [
-    "Noamm"
+    "Rem",
+    "is",
+    "cute"
   ],
   "contact": {
     "sources": "https://github.com/WurtFun/NoServerResourcesPack",
